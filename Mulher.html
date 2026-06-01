@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineWiki</title>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0b0f1a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.20), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(139,92,246,0.15), transparent 30%);
+      z-index:-1;
+    }
+
+    /* HEADER */
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:1000;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:18px 40px;
+
+      background:rgba(10,10,15,0.75);
+      backdrop-filter:blur(15px);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+    font-size:32px;
+    font-weight:700;
+
+    background:linear-gradient(90deg,#60a5fa,#ffffff);
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+    .search-box input{
+      width:280px;
+      padding:12px 18px;
+
+      border:none;
+      outline:none;
+
+      border-radius:14px;
+
+      background:rgba(255,255,255,0.08);
+      color:white;
+
+      transition:0.3s;
+    }
+
+    .search-box input:focus{
+      background:rgba(255,255,255,0.12);
+      box-shadow:0 0 15px rgba(96,165,250,0.4);
+    }
+
+    /* CONTAINER */
+
+    .container{
+      display:flex;
+      max-width:1500px;
+      margin:auto;
+    }
+
+    /* SIDEBAR */
+
+    aside{
+      width:260px;
+      min-height:100vh;
+
+      padding:30px 20px;
+
+      background:rgba(255,255,255,0.03);
+
+      backdrop-filter:blur(18px);
+
+      border-right:1px solid rgba(255,255,255,0.05);
+    }
+
+    aside h2{
+      margin-bottom:25px;
+      font-size:22px;
+      color:#93c5fd;
+    }
+
+    aside ul{
+      list-style:none;
+    }
+
+    aside ul li{
+      margin-bottom:14px;
+    }
+
+    aside ul li a{
+      display:block;
+
+      text-decoration:none;
+      color:#e5e7eb;
+
+      padding:14px 16px;
+
+      border-radius:14px;
+
+      transition:0.25s;
+    }
+
+    aside ul li a:hover{
+      background:rgba(96,165,250,0.15);
+      color:#60a5fa;
+
+      transform:translateX(6px);
+    }
+
+    /* MAIN */
+
+    main{
+      flex:1;
+      padding:35px;
+    }
+
+    /* ARTICLE */
+
+    .article{
+      background:rgba(255,255,255,0.04);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      border-radius:28px;
+
+      overflow:hidden;
+
+      backdrop-filter:blur(20px);
+
+      box-shadow:0 10px 40px rgba(0,0,0,0.45);
+    }
+
+    /* BANNER */
+
+    .movie-banner{
+      width:100%;
+      max-height:600px;
+      object-fit:cover;
+
+      display:block;
+    }
+
+    /* CONTEÚDO */
+
+    .article-content{
+      padding:40px;
+    }
+
+    .article h1{
+      font-size:52px;
+      margin-bottom:10px;
+    }
+
+    .subtitle{
+      color:#9ca3af;
+      margin-bottom:25px;
+      font-size:18px;
+    }
+
+    /* TEXTO */
+
+    .article p{
+      color:#d1d5db;
+      line-height:1.8;
+    }
+
+    /* INFO BOX */
+
+    .info-box{
+      margin:30px 0;
+      padding:25px;
+
+      border-radius:22px;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .info-box h3{
+      margin-bottom:18px;
+      color:#93c5fd;
+    }
+
+    .info-box p{
+      margin-bottom:10px;
+    }
+
+    /* SECTIONS */
+
+    section{
+      margin-top:45px;
+    }
+
+    section h2{
+      font-size:30px;
+      margin-bottom:18px;
+
+      color:#60a5fa;
+    }
+
+    /* GRID */
+
+    .movies-grid{
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(240px,1fr));
+
+      gap:25px;
+
+      margin-top:30px;
+    }
+
+    /* CARDS */
+
+    .movie-card{
+      background:rgba(255,255,255,0.04);
+
+      border-radius:24px;
+
+      overflow:hidden;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.35s;
+    }
+
+    .movie-card:hover{
+      transform:
+      translateY(-10px)
+      scale(1.02);
+
+      box-shadow:
+      0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .movie-card img{
+      width:100%;
+      height:340px;
+
+      object-fit:cover;
+    }
+
+    .movie-card-content{
+      padding:20px;
+    }
+
+    .movie-card h3{
+      margin-bottom:10px;
+      font-size:22px;
+    }
+
+    .movie-card p{
+      font-size:15px;
+      color:#cbd5e1;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:35px;
+      color:#94a3b8;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:950px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      aside{
+        width:100%;
+        min-height:auto;
+      }
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .search-box input{
+        width:100%;
+      }
+
+      main{
+        padding:20px;
+      }
+
+      .article h1{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🎬 CineWiki</div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Pesquisar filmes...">
+    </div>
+  </header>
+
+  <div class="container">
+
+
+    <main>
+
+      <div class="article">
+
+        <img
+          class="movie-banner"
+          src="interstellar_feat.webp"
+          alt="Banner Interestelar"
+        >
+
+        <div class="article-content">
+
+          <h1>Interestelar</h1>
+
+          <p class="subtitle">
+            Filme de ficção científica dirigido por Christopher Nolan.
+          </p>
+
+          <p>
+            <strong>Interestelar</strong> é um filme lançado em 2014
+            que mistura ciência, emoção e exploração espacial.
+            A história acompanha um grupo de astronautas
+            que atravessa um buraco de minhoca
+            em busca de um novo lar para a humanidade.
+          </p>
+
+          <div class="info-box">
+
+            <h3>🎬 Informações do Filme</h3>
+
+            <p><strong>Diretor:</strong> Christopher Nolan</p>
+            <p><strong>Lançamento:</strong> 2014</p>
+            <p><strong>Duração:</strong> 2h 49min</p>
+            <p><strong>Gênero:</strong> Ficção Científica</p>
+            <p><strong>Nota IMDb:</strong> 8.7/10</p>
+
+          </div>
+
+          <section>
+
+            <h2>Sinopse</h2>
+
+            <p>
+              Em um futuro onde a Terra sofre com crises alimentares,
+              Cooper, um ex-piloto da NASA,
+              é recrutado para liderar uma missão espacial.
+              O objetivo é encontrar planetas habitáveis
+              antes que a humanidade entre em colapso.
+            </p>
+
+          </section>
+
+          <section>
+
+            <h2>Curiosidades</h2>
+
+            <p>
+              O filme contou com consultoria do físico Kip Thorne
+              para garantir maior precisão científica
+              nas representações do espaço
+              e dos buracos negros.
+            </p>
+
+          </section>
+
+          <!-- AÇÃO -->
+
+<section>
+
+    <h2>🔥 Filmes de Ação</h2>
+  
+    <div class="movies-grid">
+  
+      <div class="movie-card">
+  
+        <img
+          src="John-Wick-ordem-cronologica002-700x385.jpg"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>John Wick</h3>
+  
+          <p>
+            Um assassino lendário retorna ao submundo.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+      <div class="movie-card">
+  
+        <img
+          src="20201228-mad-max-furiosa-papo-de-cinema-800.webp"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Mad Max</h3>
+  
+          <p>
+            Caos, velocidade e sobrevivência no deserto.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- TERROR -->
+  
+  <section>
+  
+    <h2>👻 Filmes de Terror</h2>
+  
+    <div class="movies-grid">
+  
+      <div class="movie-card">
+  
+        <img
+          src="invocac3a7c3a3o-do-mal-poster-divulgac3a7c3a3o.jpg"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Invocação do Mal</h3>
+  
+          <p>
+            Casos paranormais assustadores baseados em fatos.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+      <div class="movie-card">
+  
+        <img
+          src="https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=800&auto=format&fit=crop"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Hereditário</h3>
+  
+          <p>
+            Um terror psicológico sombrio e perturbador.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- FICÇÃO -->
+  
+  <section>
+  
+    <h2>🚀 Ficção Científica</h2>
+  
+    <div class="movies-grid">
+  
+      <div class="movie-card">
+  
+        <img
+          src="interstellar_feat.webp"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Interestelar</h3>
+  
+          <p>
+            Exploração espacial e sobrevivência da humanidade.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+      <div class="movie-card">
+  
+        <img
+          src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Duna</h3>
+  
+          <p>
+            Uma jornada épica em um planeta desértico.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- ROMANCE -->
+  
+  <section>
+  
+    <h2>💘 Romance</h2>
+  
+    <div class="movies-grid">
+  
+      <div class="movie-card">
+  
+        <img
+          src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800&auto=format&fit=crop"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>La La Land</h3>
+  
+          <p>
+            Amor, música e sonhos em Hollywood.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+      <div class="movie-card">
+  
+        <img
+          src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=800&auto=format&fit=crop"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Diário de uma Paixão</h3>
+  
+          <p>
+            Uma história emocionante sobre amor eterno.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- ANIMAÇÃO -->
+  
+  <section>
+  
+    <h2>🎨 Animações</h2>
+  
+    <div class="movies-grid">
+  
+      <div class="movie-card">
+  
+        <img
+          src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Homem-Aranha no Aranhaverso</h3>
+  
+          <p>
+            Animação revolucionária cheia de ação.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+      <div class="movie-card">
+  
+        <img
+          src="https://images.unsplash.com/photo-1518131678677-aad2b7e7f2a9?q=80&w=800&auto=format&fit=crop"
+        >
+  
+        <div class="movie-card-content">
+  
+          <h3>Toy Story</h3>
+  
+          <p>
+            Brinquedos ganham vida em uma aventura divertida.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+
+                </div>
+
+              </div>
+
+              <div class="movie-card">
+
+                <img
+                  src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?q=80&w=800&auto=format&fit=crop"
+                  alt="Duna"
+                >
+
+                <div class="movie-card-content">
+
+                  <h3>Duna</h3>
+
+                  <p>
+                    Uma épica jornada política e espacial em Arrakis.
+                  </p>
+
+                </div>
+
+              </div>
+
+              <div class="movie-card">
+                tml{
+                  scroll-behavior:smooth;
+              }
+                <img
+                  src="critica-filme-blade-runner-2049.jpg"
+                  alt="Blade Runner"
+                >
+
+                <div class="movie-card-content">
+
+                  <h3>Blade Runner 2049</h3>
+
+                  <p>
+                    Ficção científica visualmente impressionante
+                    e futurista.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <footer>
+    © 2026 CineWiki - Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
